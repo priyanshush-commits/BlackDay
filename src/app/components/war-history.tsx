@@ -21,10 +21,17 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const WarHistoryCard = ({ war, onSelectWar }: { war: War, onSelectWar: (war: War) => void }) => {
   return (
-    <Card className="glassmorphism flex flex-col transition-all duration-300 hover:shadow-glow-primary hover:-translate-y-2">
+    <Card className="glassmorphism flex h-full flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-glow-primary">
       <CardHeader>
         <CardTitle className="text-2xl font-headline text-primary">{war.title}</CardTitle>
         <CardDescription>{war.period}</CardDescription>
@@ -49,20 +56,32 @@ export function WarHistory() {
 
   return (
     <AnimatedSection>
-      <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-headline mb-4 glow">
+      <div className="mb-16 text-center">
+        <h2 className="text-4xl font-headline mb-4 glow md:text-5xl">
           India's War History (1947 – Present)
         </h2>
-        <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
+        <p className="mx-auto max-w-3xl text-lg text-foreground/80">
           Honoring the courage, sacrifice, and resilience of our armed forces
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {wars.map((war) => (
-          <WarHistoryCard key={war.id} war={war} onSelectWar={setSelectedWar} />
-        ))}
-      </div>
+      <Carousel
+        opts={{
+          align: "start",
+          loop: false,
+        }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-8">
+          {wars.map((war) => (
+            <CarouselItem key={war.id} className="pl-8 md:basis-1/2 lg:basis-1/3">
+              <WarHistoryCard war={war} onSelectWar={setSelectedWar} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
+        <CarouselNext className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
+      </Carousel>
 
       {selectedWar && (
         <AlertDialog open={!!selectedWar} onOpenChange={(open) => !open && setSelectedWar(null)}>
@@ -72,8 +91,8 @@ export function WarHistory() {
                 {selectedWar.title} ({selectedWar.period})
               </AlertDialogTitle>
             </AlertDialogHeader>
-            <ScrollArea className="max-h-[60vh] mt-4 pr-6">
-                <p className="text-base text-foreground/80 whitespace-pre-wrap">
+            <ScrollArea className="mt-4 max-h-[60vh] pr-6">
+                <p className="whitespace-pre-wrap text-base text-foreground/80">
                     {selectedWar.description}
                 </p>
             </ScrollArea>
