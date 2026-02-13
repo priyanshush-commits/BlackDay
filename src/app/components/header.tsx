@@ -26,11 +26,8 @@ export function Header() {
       <div className="container mx-auto flex justify-between items-center px-4">
         <div>
           <Link href="/" className="text-xl font-headline font-bold transition-colors hover:text-primary">
-            Amar Veeron Ko Naman
+            A Day Painted in Black
           </Link>
-          <p className="text-xs text-foreground/70 italic">
-            Honoring the courage, sacrifice, and eternal spirit of our soldiers.
-          </p>
         </div>
         <ThemeSwitcher />
       </div>

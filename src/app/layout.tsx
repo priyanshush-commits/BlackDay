@@ -5,8 +5,8 @@ import BackgroundEffects from '@/app/components/background-effects';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Amar Veeron Ko Naman',
-  description: 'Honoring the courage, sacrifice, and eternal spirit of our soldiers.',
+  title: 'A Day Painted in Black',
+  description: 'A tribute for a day of remembrance.',
 };
 
 export default function RootLayout({
