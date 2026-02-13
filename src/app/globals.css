@@ -147,14 +147,6 @@
   animation: fadeIn 1s ease-out forwards;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-.animate-pulse-heartbeat {
-  animation: pulse 2s infinite;
-}
-
 @keyframes float {
 	0% {
 		transform: translatey(0px);
@@ -166,6 +158,79 @@
 		transform: translatey(0px);
 	}
 }
+
+/* Cinematic Header Styles */
+.cinematic-title {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: 
+    title-fade-in 2s ease-out,
+    title-zoom-in 3s ease-out,
+    breathing-glow 5s infinite ease-in-out;
+  text-shadow: 
+    0 0 5px hsl(var(--foreground) / 0.7),
+    0 0 10px hsl(var(--primary) / 0.8),
+    0 0 25px hsl(var(--primary) / 0.6),
+    0 0 50px hsl(var(--primary) / 0.4),
+    2px 2px 2px hsl(var(--background) / 0.5);
+}
+
+.hero-title-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.hero-title-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    padding-bottom: 200%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, hsl(var(--primary) / 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+    animation: slow-pulse 8s infinite ease-in-out;
+}
+
+@keyframes title-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes title-zoom-in {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}
+
+@keyframes breathing-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px hsl(var(--foreground) / 0.7),
+      0 0 10px hsl(var(--primary) / 0.7),
+      0 0 20px hsl(var(--primary) / 0.5),
+      0 0 40px hsl(var(--primary) / 0.3),
+      2px 2px 2px hsl(var(--background) / 0.5);
+  }
+  50% {
+    text-shadow: 
+      0 0 5px hsl(var(--foreground) / 0.7),
+      0 0 15px hsl(var(--primary) / 0.9),
+      0 0 30px hsl(var(--primary) / 0.7),
+      0 0 60px hsl(var(--primary) / 0.5),
+      2px 2px 2px hsl(var(--background) / 0.5);
+  }
+}
+
+@keyframes slow-pulse {
+  0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
 
 /* Realistic Candle Styles */
 .candle-body {

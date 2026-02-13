@@ -18,16 +18,10 @@ export function HeroSection() {
 
   return (
     <section className="w-full h-screen flex flex-col justify-center items-center text-center px-4 relative">
-      <div className="flex items-center space-x-4">
-        <h1 className="text-6xl md:text-8xl font-headline glow animate-pulse-heartbeat">
+      <div className="hero-title-container">
+        <h1 className="text-6xl md:text-8xl font-headline cinematic-title">
           Black Day
         </h1>
-        <div 
-          className="text-6xl md:text-8xl relative animate-pulse-heartbeat" 
-          style={{ filter: 'drop-shadow(0 0 15px hsl(var(--accent))) drop-shadow(0 0 5px black)' }}
-        >
-          🖤
-        </div>
       </div>
 
       <h2
