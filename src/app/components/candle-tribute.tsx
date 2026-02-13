@@ -2,30 +2,33 @@
 
 import { useState } from "react";
 import { AnimatedSection } from "./animated-section";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// Highly realistic Candle component with CSS animations
-const RealisticCandle = ({ isLit, showSmoke }: { isLit: boolean; showSmoke: boolean }) => (
-  // The candle itself is always present, just its state (lit/unlit) changes.
-  // The AnimatedSection handles the initial fade-in of the whole section.
-  <div className="relative w-24 h-64 flex items-center justify-center">
+// Highly realistic Candle component, adapted for a grid
+const RealisticCandle = ({
+  isLit,
+  onClick,
+}: {
+  isLit: boolean;
+  onClick: () => void;
+}) => (
+  <div
+    className="candle-grid-item"
+    onClick={onClick}
+    role="button"
+    aria-pressed={isLit}
+    aria-label="Toggle candle"
+  >
     {/* Light Glow */}
     {isLit && (
       <div 
-        className="absolute bottom-12 w-64 h-64 bg-primary/20 rounded-full blur-2xl -z-10"
+        className="absolute bottom-10 w-48 h-48 bg-primary/20 rounded-full blur-2xl -z-10 transition-opacity duration-1000"
         style={{ animation: 'glow-pulse 4s infinite ease-in-out' }}
       />
     )}
     
     {/* Candle Body */}
-    <div className="candle-body">
-      {/* Inner glow for wax */}
-      <div className="absolute top-0 w-full h-8 bg-gradient-to-b from-yellow-200/20 to-transparent rounded-t-lg blur-sm"></div>
-      
-      {/* Melted wax drips */}
-      <div className="absolute top-2 -right-1 w-2 h-8 bg-stone-100/60 rounded-b-full blur-xs shadow-inner"></div>
-      
+    <div className={cn("candle-body", isLit && "candle-body-lit")}>
       {/* Wick */}
       <div className={cn("wick", isLit && 'wick-lit')}></div>
 
@@ -39,67 +42,46 @@ const RealisticCandle = ({ isLit, showSmoke }: { isLit: boolean; showSmoke: bool
           <div className="flame-white"></div>
         </div>
       )}
-
-      {/* Smoke */}
-      {showSmoke && (
-        <div className="smoke-container">
-          <div className="smoke-puff"></div>
-        </div>
-      )}
     </div>
   </div>
 );
 
 
 export function CandleTribute() {
-  const [isLit, setIsLit] = useState(false);
-  const [showSmoke, setShowSmoke] = useState(false);
-  const [messageVisible, setMessageVisible] = useState(false);
+  const [litCandles, setLitCandles] = useState(Array(12).fill(false));
 
-  const handleToggleCandle = () => {
-    if (isLit) {
-        setIsLit(false);
-        setMessageVisible(false);
-        setShowSmoke(true);
-        // Clean up smoke state after animation so it doesn't re-render if component updates
-        setTimeout(() => setShowSmoke(false), 2000); 
-    } else {
-        setShowSmoke(false); // Clear any lingering smoke if button is clicked fast
-        setIsLit(true);
-        setMessageVisible(true);
-        setTimeout(() => setMessageVisible(false), 4000); // message lasts 4s
-    }
+  const handleCandleClick = (index: number) => {
+    const newLitCandles = [...litCandles];
+    newLitCandles[index] = !newLitCandles[index];
+    setLitCandles(newLitCandles);
   };
 
+  const litCount = litCandles.filter(Boolean).length;
 
   return (
     <AnimatedSection>
       <div className="flex flex-col items-center text-center">
         <h2 className="text-4xl md:text-5xl font-headline mb-4 glow">
-          A Silent Tribute
+          Light a Candle
         </h2>
         <p className="text-lg text-foreground/80 mb-12">
-          Light a candle to join in a moment of silent remembrance.
+          Click a candle to light it in tribute.
         </p>
         
-        <div className="relative h-64 flex items-center justify-center">
-            <RealisticCandle isLit={isLit} showSmoke={showSmoke} />
+        <div className="glassmorphism rounded-lg p-6 md:p-10 w-full max-w-md md:max-w-2xl">
+            <div className="grid grid-cols-3 md:grid-cols-4 gap-x-2 md:gap-x-6 gap-y-8">
+                {litCandles.map((isLit, index) => (
+                    <RealisticCandle
+                        key={index}
+                        isLit={isLit}
+                        onClick={() => handleCandleClick(index)}
+                    />
+                ))}
+            </div>
         </div>
 
-        <Button 
-            onClick={handleToggleCandle} 
-            variant="outline" 
-            className="mt-12 glassmorphism hover:shadow-glow-primary hover:text-primary transition-all duration-300 px-8 py-6 text-lg"
-            aria-live="polite"
-        >
-          {isLit ? 'Extinguish the Flame' : 'Light a Candle'}
-        </Button>
-
-        <p className={cn(
-            "mt-6 h-6 text-foreground/70 italic transition-opacity duration-1000",
-            messageVisible ? 'opacity-100' : 'opacity-0'
-        )}>
-            "In silence, we remember."
+        <p className="mt-8 h-6 text-primary/80 italic text-lg">
+            {litCount > 0 ? `${litCount} candle${litCount > 1 ? 's' : ''} lit in remembrance` : " "}
         </p>
       </div>
     </AnimatedSection>
