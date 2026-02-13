@@ -1,3 +1,12 @@
+"use client";
+
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { AnimatedSection } from "./animated-section";
 
 const solaceMessages = [
@@ -17,26 +26,29 @@ export function WordsOfSolace() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {solaceMessages.slice(0, 3).map((message, index) => (
-          <div
-            key={index}
-            className="glassmorphism rounded-lg p-8 flex items-center justify-center text-center h-48 transition-all duration-300 hover:shadow-glow-primary hover:-translate-y-2"
-          >
-            <p className="text-lg italic text-foreground/90">{message}</p>
-          </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 lg:w-2/3 lg:mx-auto">
-        {solaceMessages.slice(3).map((message, index) => (
-            <div
-                key={index + 3}
-                className="glassmorphism rounded-lg p-8 flex items-center justify-center text-center h-48 transition-all duration-300 hover:shadow-glow-primary hover:-translate-y-2"
-            >
-                <p className="text-lg italic text-foreground/90">{message}</p>
-            </div>
-        ))}
-      </div>
+      <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
+        className="w-full"
+      >
+        <CarouselContent>
+          {solaceMessages.map((message, index) => (
+            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+              <div className="p-2">
+                <div
+                  className="glassmorphism rounded-lg p-8 flex items-center justify-center text-center h-48 transition-all duration-300 hover:shadow-glow-primary hover:-translate-y-2"
+                >
+                  <p className="text-lg italic text-foreground/90">{message}</p>
+                </div>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
+        <CarouselNext className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
+      </Carousel>
     </AnimatedSection>
   );
 }
