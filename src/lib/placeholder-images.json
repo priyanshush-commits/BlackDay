@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "gallery-1",
+      "description": "A quiet moment of reflection.",
+      "imageUrl": "https://images.unsplash.com/photo-1751840509302-d3ae3954e8f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzb2xpdHVkZSUyMHJlZmxlY3Rpb258ZW58MHx8fHwxNzcwOTY5MDMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solitude reflection"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A cherished memory.",
+      "imageUrl": "https://images.unsplash.com/photo-1519948002573-903b5137ea61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxvbGQlMjBwaG90b2dyYXBofGVufDB8fHx8MTc3MDk2OTAzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "old photograph"
+    },
+    {
+      "id": "gallery-3",
+      "description": "The path we walked.",
+      "imageUrl": "https://images.unsplash.com/photo-1598454981031-9c59c2d1a5c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9yZXN0JTIwcGF0aHxlbnwwfHx8fDE3NzA5NDQxNzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forest path"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A symbol of hope.",
+      "imageUrl": "https://images.unsplash.com/photo-1585934302788-c141f024d86e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzaW5nbGUlMjBmbG93ZXJ8ZW58MHx8fHwxNzcwODc0MDIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "single flower"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Fading light.",
+      "imageUrl": "https://images.unsplash.com/photo-1623830297235-cce420a0ab9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdW5zZXQlMjBzaWxob3VldHRlfGVufDB8fHx8MTc3MDk2OTAzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunset silhouette"
+    },
+    {
+      "id": "gallery-6",
+      "description": "Timeless bond.",
+      "imageUrl": "https://images.unsplash.com/photo-1564045288780-5c11658fefa3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxob2xkaW5nJTIwaGFuZHN8ZW58MHx8fHwxNzcwOTIzNDg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "holding hands"
+    }
+  ]
 }
