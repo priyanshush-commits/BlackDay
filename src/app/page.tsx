@@ -18,9 +18,13 @@ export default function Home() {
       <QuoteSection />
       <WordsOfSolace />
       <CandleTribute />
-      <AnimatedSection className="text-center py-8">
-        <p className="text-xl md:text-2xl font-headline italic text-primary/90 glow">
-          Gone from sight, never from honor.
+      <AnimatedSection className="text-center py-24 relative">
+        <div className="absolute inset-0 -z-10 bg-radial-glow-primary"></div>
+        <h2 className="text-4xl md:text-5xl font-headline italic text-primary/90 glow">
+          Forever in our hearts
+        </h2>
+        <p className="mt-6 text-base text-foreground/70 max-w-lg mx-auto">
+          This tribute is dedicated to all those who were lost and to those who carry their memory forward.
         </p>
       </AnimatedSection>
       <Footer />
