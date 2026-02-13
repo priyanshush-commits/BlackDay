@@ -6,6 +6,7 @@ import { QuoteSection } from "@/app/components/quote-section";
 import { CandleTribute } from "@/app/components/candle-tribute";
 import { Footer } from "@/app/components/footer";
 import { WarHistory } from "@/app/components/war-history";
+import { WordsOfSolace } from "@/app/components/words-of-solace";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <WarHistory />
       <MemoryTimeline />
       <QuoteSection />
+      <WordsOfSolace />
       <CandleTribute />
       <Footer />
     </main>
