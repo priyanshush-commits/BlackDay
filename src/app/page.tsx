@@ -1,7 +1,6 @@
 import { Header } from "@/app/components/header";
 import { HeroSection } from "@/app/components/hero-section";
 import { EmotionalMessage } from "@/app/components/emotional-message";
-import { PhotoGallery } from "@/app/components/photo-gallery";
 import { MemoryTimeline } from "@/app/components/memory-timeline";
 import { QuoteSection } from "@/app/components/quote-section";
 import { CandleTribute } from "@/app/components/candle-tribute";
@@ -15,7 +14,6 @@ export default function Home() {
       <HeroSection />
       <EmotionalMessage />
       <WarHistory />
-      <PhotoGallery />
       <MemoryTimeline />
       <QuoteSection />
       <CandleTribute />
