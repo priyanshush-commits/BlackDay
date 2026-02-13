@@ -50,7 +50,7 @@ export function WordsOfSolace() {
         <CarouselNext className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
       </Carousel>
       <div className="text-center mt-16">
-        <p className="text-xl md:text-2xl font-headline italic text-primary/90 glow">
+        <p className="text-xl md:text-2xl font-cursive text-primary/90 glow">
             Memory is our eternal salute.
         </p>
       </div>
