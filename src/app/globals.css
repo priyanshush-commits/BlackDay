@@ -167,30 +167,172 @@
 	}
 }
 
-@keyframes smoke-1 {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.1; }
-  50% { transform: translate(-20%, 10%) scale(1.2); opacity: 0.2; }
-  100% { transform: translate(0, 0) scale(1); opacity: 0.1; }
+/* Realistic Candle Styles */
+.candle-body {
+  position: relative;
+  width: 4rem; /* 64px */
+  height: 8rem; /* 128px */
+  background: linear-gradient(
+    to right,
+    hsl(30 30% 92%),
+    hsl(30 30% 98%),
+    hsl(30 30% 92%)
+  );
+  border-radius: 6px 6px 4px 4px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), inset 0 -2px 5px rgba(0,0,0,0.2);
+  transform-style: preserve-3d;
 }
 
-@keyframes smoke-2 {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.15; }
-  50% { transform: translate(20%, -10%) scale(1.3); opacity: 0.25; }
-  100% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+.candle-body::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 16px;
+  background: hsl(30 30% 88%);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
 }
 
-@keyframes particle-glow {
-  0%, 100% {
-    box-shadow: 0 0 4px 2px hsl(var(--primary) / 0.7);
-  }
-  50% {
-    box-shadow: 0 0 8px 4px hsl(var(--primary) / 0.5);
-  }
+.wick {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 14px;
+  background: #333;
+  border-radius: 2px 2px 0 0;
+  border-bottom: 2px solid #222;
 }
 
-@keyframes particle-rise {
-  to {
-    transform: translateY(-100vh) translateX(var(--particle-drift));
+.wick.wick-lit::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #ffc56c;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #ffc56c, 0 0 10px #ffc56c, 0 0 15px #ff8a00;
+  animation: wick-glow 1.5s infinite;
+}
+
+@keyframes wick-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.flame-container {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 48px;
+  filter: blur(1.5px);
+  animation: ignite 0.5s ease-out;
+}
+
+@keyframes ignite {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+.flame-container > div {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  animation-name: flicker;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.flame-blue {
+  width: 80%;
+  height: 20%;
+  background: #4a90e2;
+  transform: translateX(-50%);
+  animation-duration: 2s;
+  opacity: 0.8;
+}
+
+.flame-red {
+  width: 100%;
+  height: 100%;
+  background: hsl(var(--primary) / 0.7);
+  transform: translateX(-50%);
+  animation-duration: 1.5s;
+}
+
+.flame-orange {
+  width: 85%;
+  height: 85%;
+  background: #f5a623;
+  transform: translateX(-50%);
+  animation-duration: 1.7s;
+}
+
+.flame-yellow {
+  width: 60%;
+  height: 60%;
+  background: #f8e71c;
+  transform: translateX(-50%);
+  animation-duration: 1.9s;
+}
+
+.flame-white {
+  width: 30%;
+  height: 35%;
+  background: white;
+  transform: translateX(-50%);
+  animation-duration: 1.6s;
+}
+
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scaleY(1) skewX(0deg); opacity: 0.9; }
+  25% { transform: translateX(-52%) scaleY(1.05) skewX(5deg); opacity: 1; }
+  50% { transform: translateX(-50%) scaleY(0.95) skewX(0deg); opacity: 0.85; }
+  75% { transform: translateX(-48%) scaleY(1.02) skewX(-5deg); opacity: 0.95; }
+  100% { transform: translateX(-50%) scaleY(1) skewX(0deg); opacity: 0.9; }
+}
+
+.smoke-container {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 40px;
+    filter: blur(4px);
+}
+.smoke-puff {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: #a0a0a0;
+    border-radius: 50%;
     opacity: 0;
-  }
+    animation: smoke-rise 2s ease-out forwards;
+}
+
+@keyframes smoke-rise {
+    0% { transform: scale(0.5) translateX(-50%); opacity: 0; }
+    20% { opacity: 0.5; }
+    100% { transform: scale(2.5) translateY(-40px) translateX(-50%); opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.1); opacity: 0.3; }
 }
