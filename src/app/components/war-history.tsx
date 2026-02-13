@@ -83,12 +83,6 @@ export function WarHistory() {
           </AlertDialogContent>
         </AlertDialog>
       )}
-
-      <div className="text-center mt-16">
-        <p className="text-xl md:text-2xl font-headline italic text-primary/90 glow">
-          Their valor echoes through time.
-        </p>
-      </div>
     </AnimatedSection>
   );
 }
