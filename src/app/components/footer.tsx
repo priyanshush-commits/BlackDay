@@ -6,7 +6,7 @@ export function Footer() {
       <AnimatedSection className="py-0">
         <div className="border-t border-primary/20 pt-8 text-center">
           <p className="text-sm text-foreground/60 glow">
-            &copy; {new Date().getFullYear()} Noir Remembrance. All memories reserved.
+            &copy; {new Date().getFullYear()} Amar Veeron Ko Naman. All memories reserved.
           </p>
         </div>
       </AnimatedSection>

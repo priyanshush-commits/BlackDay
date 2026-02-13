@@ -5,8 +5,8 @@ import BackgroundEffects from '@/app/components/background-effects';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Noir Remembrance',
-  description: 'A tribute to memories.',
+  title: 'Amar Veeron Ko Naman',
+  description: 'Honoring the courage, sacrifice, and eternal spirit of our soldiers.',
 };
 
 export default function RootLayout({
