@@ -404,3 +404,29 @@
   0%, 100% { transform: scale(1); opacity: 0.2; }
   50% { transform: scale(1.1); opacity: 0.3; }
 }
+
+/* Ashoka Chakra Watermark */
+.ashoka-chakra {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 500px;
+    height: 500px;
+    transform: translate(-50%, -50%);
+    opacity: 0.04;
+    animation: spin 180s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .ashoka-chakra {
+        width: 300px;
+        height: 300px;
+    }
+}
