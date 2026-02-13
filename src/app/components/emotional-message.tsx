@@ -50,7 +50,7 @@ but in pride, gratitude, and eternal respect.`}
 
             <div className="w-32 h-px bg-primary/50 mx-auto mt-12 shadow-glow-primary"></div>
             
-            <p className="text-xl md:text-2xl font-headline italic text-primary/90 glow mt-12">
+            <p className="text-2xl md:text-3xl font-cursive text-primary/90 glow mt-12">
               Forever in the heart of the nation.
             </p>
         </div>
