@@ -83,6 +83,9 @@ export function CandleTribute() {
         <p className="mt-8 h-6 text-primary/80 italic text-lg">
             {litCount > 0 ? `${litCount} candle${litCount > 1 ? 's' : ''} lit in remembrance` : " "}
         </p>
+        <p className="text-xl md:text-2xl font-headline italic text-primary/90 glow mt-6">
+          In silence, their light still burns.
+        </p>
       </div>
     </AnimatedSection>
   );
