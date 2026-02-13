@@ -4,7 +4,6 @@ import { EmotionalMessage } from "@/app/components/emotional-message";
 import { Footer } from "@/app/components/footer";
 import { Header } from "@/app/components/header";
 import { HeroSection } from "@/app/components/hero-section";
-import { QuoteSection } from "@/app/components/quote-section";
 import { WarHistory } from "@/app/components/war-history";
 import { WordsOfSolace } from "@/app/components/words-of-solace";
 
@@ -15,7 +14,6 @@ export default function Home() {
       <HeroSection />
       <EmotionalMessage />
       <WarHistory />
-      <QuoteSection />
       <WordsOfSolace />
       <CandleTribute />
       <AnimatedSection className="text-center py-24 relative">
