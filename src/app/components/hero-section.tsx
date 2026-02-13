@@ -26,7 +26,7 @@ export function HeroSection() {
 
       <h2
         className={cn(
-          "text-lg md:text-xl mt-6 text-foreground/70 font-headline italic transition-opacity duration-1000",
+          "text-2xl md:text-3xl mt-6 text-primary/90 font-cursive transition-opacity duration-1000 glow",
           subheadingVisible ? "opacity-100" : "opacity-0"
         )}
       >

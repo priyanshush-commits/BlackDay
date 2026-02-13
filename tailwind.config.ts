@@ -19,6 +19,7 @@ const config: Config = {
       fontFamily: {
         body: ['PT Sans', 'sans-serif'],
         headline: ['Playfair Display', 'serif'],
+        cursive: ['Dancing Script', 'cursive'],
       },
       colors: {
         border: 'hsl(var(--border))',
