@@ -46,8 +46,8 @@ export function WordsOfSolace() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
-        <CarouselNext className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
+        <CarouselPrevious className="inline-flex left-4 sm:-left-12 hover:shadow-glow-primary transition-shadow duration-300" />
+        <CarouselNext className="inline-flex right-4 sm:-right-12 hover:shadow-glow-primary transition-shadow duration-300" />
       </Carousel>
       <div className="text-center mt-16">
         <p className="text-xl md:text-2xl font-cursive text-primary/90 glow">

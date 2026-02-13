@@ -79,8 +79,8 @@ export function WarHistory() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
-        <CarouselNext className="hidden sm:inline-flex hover:shadow-glow-primary transition-shadow duration-300" />
+        <CarouselPrevious className="inline-flex left-4 sm:-left-12 hover:shadow-glow-primary transition-shadow duration-300" />
+        <CarouselNext className="inline-flex right-4 sm:-right-12 hover:shadow-glow-primary transition-shadow duration-300" />
       </Carousel>
 
       {selectedWar && (
